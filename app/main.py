@@ -48,9 +48,9 @@ LOG_DIR = ROOT / "logs"
 st.set_page_config(page_title="وَصْل | المريض والصيدلي", page_icon=str(ROOT / "app" / "assets" / "logo.png"), layout="wide")
 st.markdown("""
 <style>
-/* هوية وَصْل: الكريمي 40% خلفيات · الزمردي 30% شعار وأزرار · النعناعي 20% بطاقات · الطيني 10% تفاصيل */
+/* هوية وَصْل: أزرق ملكي #263DB8 · تركوازي #6DC5BC · أصفر فاتح #FBE37E · وردي بنفسجي #E39EEA · مساندة #A8D9D5 #F5F7F9 #FFFFFF #222222 */
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
-:root{--cream:#FFF8E7;--emerald:#065F46;--emerald-2:#0B7A5B;--mint:#A7F3D0;--mint-soft:#E3FBF0;--clay:#D97757;--ink:#16302A;--muted:#5E7069;--card:#FFFFFF;--line:#EADFC8}
+:root{--cream:#F5F7F9;--emerald:#263DB8;--emerald-2:#263DB8;--mint:#A8D9D5;--mint-soft:rgba(109,197,188,.16);--clay:#E39EEA;--ink:#222222;--muted:rgba(34,34,34,.62);--card:#FFFFFF;--line:#A8D9D5;--turq:#6DC5BC;--yellow:#FBE37E}
 html, body, [class*='css'], .stMarkdown, .stButton button, input, textarea, label, p, span, div {font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif !important;}
 /* أيقونات Streamlit (أسهم القوائم وغيرها) تحتاج خطها الخاص */
 [data-testid="stIconMaterial"], [data-testid="stIconMaterial"] * {font-family:'Material Symbols Rounded' !important; direction:ltr}
@@ -60,13 +60,13 @@ html, body, [class*='css'], .stMarkdown, .stButton button, input, textarea, labe
 .block-container {max-width:1180px; padding-top:1rem}
 /* header */
 .hero {display:flex; align-items:center; gap:14px; background:var(--card); border-radius:28px; padding:10px 18px; margin-bottom:10px;
-       box-shadow:0 6px 24px rgba(6,95,70,.08)}
+       box-shadow:0 6px 24px rgba(38,61,184,.08)}
 .hero img {width:52px; height:52px} .hero img.title {width:auto; height:40px; display:block; margin-bottom:2px}
 .hero h1 {font-size:1.7rem; margin:0; padding:0; color:var(--emerald) !important; font-weight:700}
 .hero p {margin:0; font-size:.95rem; color:var(--muted) !important}
-.hero .pill {margin-inline-start:auto; background:var(--mint); color:var(--emerald) !important; border-radius:999px; padding:4px 14px; font-size:.85rem; font-weight:600}
+.hero .pill {margin-inline-start:auto; background:var(--yellow); color:var(--ink) !important; border-radius:999px; padding:4px 14px; font-size:.85rem; font-weight:600}
 /* tabs as a pill switch */
-[role="tablist"] {background:var(--card); border-radius:999px; padding:6px; gap:6px; box-shadow:0 4px 18px rgba(6,95,70,.07); width:fit-content; border:none !important}
+[role="tablist"] {background:var(--card); border-radius:999px; padding:6px; gap:6px; box-shadow:0 4px 18px rgba(38,61,184,.07); width:fit-content; border:none !important}
 [role="tablist"]::before, [role="tablist"]::after {display:none !important}
 [data-testid="stTab"] {border-radius:999px !important; padding:8px 24px !important; border:none !important; box-shadow:none !important}
 [data-testid="stTab"] p {font-size:1.05rem !important; font-weight:600 !important; color:var(--muted) !important}
@@ -74,26 +74,26 @@ html, body, [class*='css'], .stMarkdown, .stButton button, input, textarea, labe
 [data-testid="stTab"][aria-selected="true"] p {color:#fff !important}
 [data-testid="stTabs"] > div:first-child, [data-testid="stTabs"] [role="tablist"] + div {border:none !important}
 /* cards */
-.card {background:var(--card); border:none; border-radius:24px; padding:16px 20px; margin:8px 0; box-shadow:0 6px 24px rgba(6,95,70,.07)}
+.card {background:var(--card); border:none; border-radius:24px; padding:16px 20px; margin:8px 0; box-shadow:0 6px 24px rgba(38,61,184,.07)}
 .big {font-size:1.45rem; font-weight:600}
 .letter {font-size:4.2rem; font-weight:700; line-height:1; text-align:center; color:var(--emerald) !important}
 .sentence {font-size:2.1rem; font-weight:700; line-height:1.25; text-align:center; color:var(--emerald) !important}
 .draft {background:var(--mint-soft); border-radius:20px; padding:14px 18px; font-size:1.5rem; min-height:64px; border:2px dashed var(--mint)}
-.note {background:#FFF1E8; border-radius:16px; padding:10px 14px} .note, .note * {color:#8A4A31 !important}
-.bad {background:#FDECE6; border-radius:16px; padding:10px 14px; border-inline-start:4px solid var(--clay)} .bad, .bad * {color:#7A3420 !important}
-.ok {background:var(--mint-soft); border-radius:16px; padding:10px 14px; border-inline-start:4px solid var(--emerald)} .ok, .ok * {color:var(--emerald) !important}
+.note {background:rgba(251,227,126,.38); border-radius:16px; padding:10px 14px} .note, .note * {color:var(--ink) !important}
+.bad {background:rgba(227,158,234,.22); border-radius:16px; padding:10px 14px; border-inline-start:4px solid var(--clay)} .bad, .bad * {color:var(--ink) !important}
+.ok {background:var(--mint-soft); border-radius:16px; padding:10px 14px; border-inline-start:4px solid var(--turq)} .ok, .ok * {color:var(--emerald) !important}
 .chips {display:flex; flex-wrap:wrap; gap:6px; margin:6px 0}
 .chip {padding:5px 12px; border-radius:999px; font-size:0.95rem; border:1px solid transparent}
 .chip.sentence {background:var(--emerald); color:#fff !important; font-weight:600; font-size:.95rem; line-height:1.4; text-align:start}
 .chip.word {background:var(--mint)} .chip.spelled {background:var(--mint-soft); border-color:var(--mint)}
-.chip.partial {background:#FFF1E8; border-color:var(--clay)} .chip.none {background:#FDECE6; border-color:var(--clay); text-decoration:line-through}
+.chip.partial {background:rgba(251,227,126,.45); border-color:var(--yellow)} .chip.none {background:rgba(227,158,234,.22); border-color:var(--clay); text-decoration:line-through}
 .avatar-off {display:flex; gap:14px; align-items:center; background:var(--mint-soft); border-radius:24px; padding:12px 16px; margin-top:10px}
 .avatar-off .head {flex:none; width:54px; height:54px; border:3px dashed var(--emerald); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:22px; color:var(--emerald)}
-.log-item {background:var(--card); border-radius:16px; padding:8px 14px; margin:6px 0; box-shadow:0 2px 10px rgba(6,95,70,.05)}
+.log-item {background:var(--card); border-radius:16px; padding:8px 14px; margin:6px 0; box-shadow:0 2px 10px rgba(38,61,184,.05)}
 .log-item b {color:var(--emerald) !important}
 /* buttons: soft pills */
 .stButton button, [data-testid="stBaseButton-secondary"] {background:var(--card) !important; color:var(--ink) !important; border:1px solid var(--line) !important;
-       border-radius:999px !important; min-height:46px; font-weight:500; box-shadow:0 2px 8px rgba(6,95,70,.05)}
+       border-radius:999px !important; min-height:46px; font-weight:500; box-shadow:0 2px 8px rgba(38,61,184,.05)}
 .stButton button:hover {border-color:var(--emerald) !important; background:var(--mint-soft) !important}
 .stButton button p {color:inherit !important}
 [data-testid="stBaseButton-primary"], .stButton button[kind="primary"] {background:var(--emerald) !important; color:#fff !important; border-color:var(--emerald) !important; font-weight:600}
@@ -102,7 +102,7 @@ html, body, [class*='css'], .stMarkdown, .stButton button, input, textarea, labe
 /* inputs */
 input, textarea, [data-baseweb="input"], [data-baseweb="textarea"], [data-baseweb="select"] > div {background:var(--card) !important; color:var(--ink) !important;
        font-size:1.1rem !important; border-radius:18px !important}
-[data-testid="stExpander"] details {background:var(--card); border:none; border-radius:20px; box-shadow:0 4px 18px rgba(6,95,70,.06)}
+[data-testid="stExpander"] details {background:var(--card); border:none; border-radius:20px; box-shadow:0 4px 18px rgba(38,61,184,.06)}
 /* radios and progress */
 [role="radiogroup"] label div:first-child {border-color:var(--emerald) !important}
 [data-testid="stProgress"] > div > div > div > div {background:var(--emerald) !important}
@@ -239,7 +239,7 @@ def add_to_draft(text, joiner=""):
 
 def draft_box(sentences=None):
     st.markdown("**النص الذي سيصل للصيدلي**")
-    empty_hint = "<span style='color:#8a9a9b;font-size:1rem'>يظهر هنا ما يتعرّف عليه البرنامج</span>"
+    empty_hint = "<span style='color:rgba(34,34,34,.45);font-size:1rem'>يظهر هنا ما يتعرّف عليه البرنامج</span>"
     st.markdown(f"<div class='draft'>{escape(ss.draft) or empty_hint}</div>", unsafe_allow_html=True)
     c1, c2 = st.columns(2)
     c3 = st
@@ -357,7 +357,7 @@ with patient_tab:
 
             with info_col:
                 res = ss.sent_current if isinstance(ss.get("sent_current"), dict) else None
-                box = "<div class='card' style='text-align:center;padding:10px 14px'><div style='font-size:.9rem;color:#5b6b6c'>الجملة المتعرَّف عليها</div>"
+                box = "<div class='card' style='text-align:center;padding:10px 14px'><div style='font-size:.9rem;color:rgba(34,34,34,.62)'>الجملة المتعرَّف عليها</div>"
                 if res and res.get("label"):
                     box += f"<div class='sentence'>{escape(res['label'])}</div>"
                     if res.get("confirmed_by_user"):
@@ -471,7 +471,7 @@ with patient_tab:
                         + ". بقية الكلام يُعرض تهجئةً بصور الحروف.</div></div>", unsafe_allow_html=True)
     else:
         st.markdown("<div class='card'><b>رسالة الصيدلي تظهر هنا</b><br>"
-                    "<span style='color:#5b6b6c'>لما يرسل الصيدلي ردًا من «واجهة الصيدلي» يظهر هنا، "
+                    "<span style='color:rgba(34,34,34,.62)'>لما يرسل الصيدلي ردًا من «واجهة الصيدلي» يظهر هنا، "
                     "والجمل المسجّلة تظهر بالـAvatar.</span></div>", unsafe_allow_html=True)
 
 # ============================== واجهة الصيدلي ==============================
@@ -479,7 +479,7 @@ with pharm_tab:
     st.markdown("### رسالة المريض")
     if ss.inbox:
         st.markdown(f"<div class='card big'>{escape(ss.inbox['text'])}"
-                    f"<div style='font-size:.85rem;color:#5b6b6c'>{escape(ss.inbox['time'])} · من التعرّف على الإشارة</div></div>",
+                    f"<div style='font-size:.85rem;color:rgba(34,34,34,.62)'>{escape(ss.inbox['time'])} · من التعرّف على الإشارة</div></div>",
                     unsafe_allow_html=True)
         a, b = st.columns(2)
         with a:
@@ -488,7 +488,7 @@ with pharm_tab:
             gtts_button(ss.inbox["text"], key="gtts_inbox")
         st.caption("النص ناتج عن نموذج تعرّف وقد يخطئ. تأكّد من المريض عند الشك.")
     else:
-        st.markdown("<div class='card' style='color:#5E7069'>لم تصل رسالة من المريض بعد.</div>", unsafe_allow_html=True)
+        st.markdown("<div class='card' style='color:rgba(34,34,34,.62)'>لم تصل رسالة من المريض بعد.</div>", unsafe_allow_html=True)
 
     st.markdown("### اكتب ردك")
     recorded = [c["label"] for c in avatar_clips().values()]
@@ -504,7 +504,7 @@ with pharm_tab:
         plan = reply_plan(draft_reply)
         st.markdown("**مطابقة الرد مع البيانات** (يتحدّث عند الخروج من مربع النص أو Ctrl+Enter)")
         st.markdown(chips(plan), unsafe_allow_html=True)
-        st.markdown("<div style='font-size:.85rem;color:#5E7069'>"
+        st.markdown("<div style='font-size:.85rem;color:rgba(34,34,34,.62)'>"
                     "<span class='chip sentence' style='padding:1px 10px'>جملة مسجّلة (Avatar)</span> "
                     "<span class='chip spelled' style='padding:1px 10px'>تهجئة كاملة</span> "
                     "<span class='chip partial' style='padding:1px 10px'>تهجئة ناقصة</span> "

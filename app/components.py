@@ -9,11 +9,11 @@ from io import BytesIO
 import streamlit as st
 
 BTN_CSS = """
-button{flex:1 1 auto;min-height:44px;border-radius:999px;border:1px solid #EADFC8;background:#fff;color:#16302A;font:inherit;font-size:15px;cursor:pointer;padding:0 14px}
-button.primary{background:#065F46;color:#fff;border-color:#065F46}
+button{flex:1 1 auto;min-height:44px;border-radius:999px;border:1px solid #A8D9D5;background:#fff;color:#222222;font:inherit;font-size:15px;cursor:pointer;padding:0 14px}
+button.primary{background:#263DB8;color:#fff;border-color:#263DB8}
 button:disabled{opacity:.45;cursor:default}
 .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.msg{font-size:14px;color:#5E7069;margin:8px 0 0}
+.msg{font-size:14px;color:rgba(34,34,34,.62);margin:8px 0 0}
 .msg.err{color:#B5532F}
 """
 
@@ -35,10 +35,10 @@ _CAM_HTML = """
 """
 _CAM_CSS = BTN_CSS + """
 .cam{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;direction:rtl}
-.stage{position:relative;aspect-ratio:4/3;background:#0B2E25;border-radius:28px;overflow:hidden}
+.stage{position:relative;aspect-ratio:4/3;background:#222222;border-radius:28px;overflow:hidden}
 video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block}
-.guide{position:absolute;top:50%;left:50%;width:62%;aspect-ratio:1;transform:translate(-50%,-50%);border:3px dashed #A7F3D0;border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.25);pointer-events:none}
-.off{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#cfe3e4;font-size:18px}
+.guide{position:absolute;top:50%;left:50%;width:62%;aspect-ratio:1;transform:translate(-50%,-50%);border:3px dashed #6DC5BC;border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.25);pointer-events:none}
+.off{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#A8D9D5;font-size:18px}
 """
 _CAM_JS = """
 export default function (component) {
@@ -118,7 +118,7 @@ _SENT_HTML = """
 """
 _SENT_CSS = _CAM_CSS + """
 .overlay{position:absolute;inset:0;width:100%;height:100%;transform:scaleX(-1);pointer-events:none}
-.rec{position:absolute;top:10px;right:12px;background:#D97757;color:#fff;border-radius:999px;padding:2px 12px;font-size:14px;display:none}
+.rec{position:absolute;top:10px;right:12px;background:#E39EEA;color:#222222;border-radius:999px;padding:2px 12px;font-size:14px;display:none}
 button.go{font-size:17px;font-weight:700}
 """
 _SENT_JS = """
@@ -170,9 +170,9 @@ export default function (component) {
     c.width = video.clientWidth; c.height = video.clientHeight;
     ctx.clearRect(0, 0, c.width, c.height);
     const px = (p) => [p[0] / aspect * c.width, p[1] * c.height];
-    ctx.fillStyle = "#A7F3D0";
+    ctx.fillStyle = "#6DC5BC";
     for (const h of frame.hands) for (const p of h) { const [x, y] = px(p); ctx.fillRect(x - 2, y - 2, 4, 4); }
-    if (frame.pose) { ctx.fillStyle = "#D97757"; for (const p of frame.pose) { const [x, y] = px(p); ctx.fillRect(x - 3, y - 3, 6, 6); } }
+    if (frame.pose) { ctx.fillStyle = "#E39EEA"; for (const p of frame.pose) { const [x, y] = px(p); ctx.fillRect(x - 3, y - 3, 6, 6); } }
   }
   function loop() {
     raf = requestAnimationFrame(loop);
@@ -226,21 +226,21 @@ def sentence_camera(ready: bool, key: str = "wasl_sent_cam"):
 # ================================================================ letter-image player
 _PLAYER_HTML = '<div class="player"></div>'
 _PLAYER_CSS = """
-.player{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;direction:rtl;color:#16302A}
-.screen{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:none;box-shadow:0 6px 24px rgba(6,95,70,.08);border-radius:28px;padding:14px}
-.screen img{width:min(260px,70vw);aspect-ratio:1;object-fit:contain;border-radius:12px;background:#FFF8E7}
+.player{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;direction:rtl;color:#222222}
+.screen{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:none;box-shadow:0 6px 24px rgba(38,61,184,.08);border-radius:28px;padding:14px}
+.screen img{width:min(260px,70vw);aspect-ratio:1;object-fit:contain;border-radius:12px;background:#F5F7F9}
 .cap{font-size:34px;font-weight:800;line-height:1.1}
-.sub{font-size:14px;color:#5E7069}
+.sub{font-size:14px;color:rgba(34,34,34,.62)}
 .ctrl{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
-.ctrl button{flex:1 1 auto;min-height:44px;border-radius:999px;border:1px solid #EADFC8;background:#fff;color:#16302A;font:inherit;font-size:15px;cursor:pointer}
-.ctrl button.primary{background:#065F46;color:#fff;border-color:#065F46}
+.ctrl button{flex:1 1 auto;min-height:44px;border-radius:999px;border:1px solid #A8D9D5;background:#fff;color:#222222;font:inherit;font-size:15px;cursor:pointer}
+.ctrl button.primary{background:#263DB8;color:#fff;border-color:#263DB8}
 .strip{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x mandatory}
-.word{display:flex;gap:4px;padding:6px;border-radius:12px;background:#E3FBF0;flex:none;scroll-snap-align:start}
+.word{display:flex;gap:4px;padding:6px;border-radius:12px;background:#F5F7F9;flex:none;scroll-snap-align:start}
 .tile{width:62px;text-align:center;border:2px solid transparent;border-radius:10px;background:#fff;padding:3px;cursor:pointer}
 .tile img{width:54px;height:54px;object-fit:cover;border-radius:6px;display:block;margin:0 auto}
 .tile b{font-size:16px}
-.tile.on{border-color:#D97757}
-.empty{padding:18px;text-align:center;color:#5E7069;background:#fff;border-radius:14px}
+.tile.on{border-color:#E39EEA}
+.empty{padding:18px;text-align:center;color:rgba(34,34,34,.62);background:#fff;border-radius:14px}
 """
 _PLAYER_JS = """
 export default function (component) {
@@ -313,9 +313,9 @@ _AV_HTML = """
 </div>
 """
 _AV_CSS = BTN_CSS + """
-.av{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;direction:rtl;background:#fff;border:none;box-shadow:0 6px 24px rgba(6,95,70,.08);border-radius:28px;padding:12px;text-align:center}
-canvas{width:min(420px,100%);aspect-ratio:1;background:linear-gradient(#FFF8E7,#E3FBF0);border-radius:24px}
-.cap{font-size:20px;font-weight:800;color:#16302A;margin-top:6px}
+.av{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;direction:rtl;background:#fff;border:none;box-shadow:0 6px 24px rgba(38,61,184,.08);border-radius:28px;padding:12px;text-align:center}
+canvas{width:min(420px,100%);aspect-ratio:1;background:linear-gradient(#F5F7F9,#A8D9D5);border-radius:24px}
+.cap{font-size:20px;font-weight:800;color:#222222;margin-top:6px}
 """
 _AV_JS = """
 const EDGES = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[0,17],[17,18],[18,19],[19,20]];
@@ -360,17 +360,17 @@ export default function (component) {
       const S = canvas.width / 4.2, sw = hypot(p[LS], p[RS]) / ref[1] * S;
       // body
       const A = P(p[LS]), B = P(p[RS]);
-      ctx.fillStyle = "#065F46"; ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.lineTo(B[0] - sw * 0.08, canvas.height); ctx.lineTo(A[0] + sw * 0.08, canvas.height); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#263DB8"; ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.lineTo(B[0] - sw * 0.08, canvas.height); ctx.lineTo(A[0] + sw * 0.08, canvas.height); ctx.closePath(); ctx.fill();
       line([(p[LS][0] + p[RS][0]) / 2, (p[LS][1] + p[RS][1]) / 2], p[NOSE], sw * 0.22, "#e7c9a9");
       const N = P(p[NOSE]); ctx.fillStyle = "#e7c9a9"; ctx.beginPath(); ctx.arc(N[0], N[1], sw * 0.36, 0, 7); ctx.fill();
-      ctx.fillStyle = "#16302A"; ctx.beginPath(); ctx.arc(N[0] - sw * 0.12, N[1] - sw * 0.05, 3, 0, 7); ctx.arc(N[0] + sw * 0.12, N[1] - sw * 0.05, 3, 0, 7); ctx.fill();
+      ctx.fillStyle = "#222222"; ctx.beginPath(); ctx.arc(N[0] - sw * 0.12, N[1] - sw * 0.05, 3, 0, 7); ctx.arc(N[0] + sw * 0.12, N[1] - sw * 0.05, 3, 0, 7); ctx.fill();
       for (const [s, e, w, hand] of [[LS, LE, LW, last.left], [RS, RE, RW, last.right]]) {
-        line(p[s], p[e], sw * 0.16, "#0B7A5B");
+        line(p[s], p[e], sw * 0.16, "#6DC5BC");
         const end = hand ? hand[0] : p[w];
         line(p[e], end, sw * 0.13, "#e7c9a9");
       }
     }
-    drawHand(last.left, "#D97757"); drawHand(last.right, "#16302A");
+    drawHand(last.left, "#E39EEA"); drawHand(last.right, "#222222");
     cap.textContent = clip.label + "  (" + (ci + 1) + "/" + clips.length + ")";
   }
   function setClip(i) { ci = i; fi = 0; ref = refOf(clips[ci]); last = { pose: null, left: null, right: null }; render(); }
@@ -405,7 +405,7 @@ def avatar_player(clips, key="wasl_avatar"):
 _SPEAK_HTML = '<div class="sp"><button>استمع للنص</button><span class="note"></span></div>'
 _SPEAK_CSS = """
 .sp{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;direction:rtl;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-button{min-height:44px;border-radius:999px;border:1px solid #065F46;background:#065F46;color:#fff;font:inherit;font-size:15px;padding:0 18px;cursor:pointer}
+button{min-height:44px;border-radius:999px;border:1px solid #263DB8;background:#263DB8;color:#fff;font:inherit;font-size:15px;padding:0 18px;cursor:pointer}
 .note{font-size:13px;color:#B5532F}
 """
 _SPEAK_JS = """
